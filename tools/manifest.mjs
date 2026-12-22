@@ -3,7 +3,7 @@
 export const MAX = {
   preview: 3 * 1024 * 1024,
   game: 50 * 1024 * 1024,
-  attract: 8 * 1024 * 1024,
+  attract: 4 * 1024 * 1024,
   // Largest cabinet of any form in metres: width, depth, height.
   cabinet: [1.5, 3.2, 2.4],
   screen: 4096,
@@ -87,7 +87,7 @@ function archive(v, path, max, extra = [], ext = 'zip') {
   return { file: file(raw.file, ext, path + '.file'), bytes: integer(raw.bytes, 22, max, path + '.bytes'), sha256: raw.sha256 }
 }
 
-export function parseManifest(input) {
+export function parseManifest(input, legacyCatalog = false) {
   const raw = record(input, 'tilt.json', ['schemaVersion', 'engine', 'version', 'name', 'genre', 'difficulty',
     'description', 'instructions', 'primary', 'secondary', 'discoverable', 'derivedFrom', 'cabinet', 'controls',
     'vr', 'display', 'network', 'preview', 'game', 'attract', 'motion', 'hands', 'mouse', 'rating', 'tokens', 'store', 'packs'])
@@ -229,7 +229,7 @@ export function parseManifest(input) {
   const guns = ctl.layout === 'gun' ? ctl.guns ?? 1 : undefined
   const controlModel = ctl.model === undefined ? undefined : file(ctl.model, 'glb', 'controls.model')
   check(!controlModel || controlModel !== cabinet.model, 'controls.model and cabinet.model need different files.')
-  check(raw.vr === undefined || raw.vr === 'cabinet' || raw.vr === 'none', 'vr must be cabinet or none.')
+  check(raw.vr === undefined || raw.vr === 'cabinet' || raw.vr === 'none' || raw.vr === 'immersive', 'vr must be cabinet, immersive or none.')
   check(raw.display === undefined || DISPLAYS.includes(raw.display), 'display must be fullscreen or cabinet.')
   const network = raw.network ?? []
   check(Array.isArray(network) && network.length <= MAX.hosts &&
@@ -244,7 +244,7 @@ export function parseManifest(input) {
   check(preview.file !== game.file, 'preview and game need different files.')
   // Optional attract clip. A separate file so the hall can fetch it only for
   // the cabinet a player is facing.
-  const attract = raw.attract === undefined ? undefined : archive(raw.attract, 'attract', MAX.attract, [], '(?:mp4|webm)')
+  const attract = raw.attract === undefined ? undefined : archive(raw.attract, 'attract', legacyCatalog ? 8 * 1024 * 1024 : MAX.attract, [], '(?:mp4|webm)')
   // Asset packs: more archives of up to 50 MiB each, unpacked under packs/<name>/.
   //   start       downloaded before the game opens (the default)
   //   background  downloaded in order once the game is running
@@ -348,4 +348,12 @@ export function checkPack(entries, pack) {
   check(entries.length > 0, pack.file + ' is empty.')
   const bad = entries.find(e => !e.name.startsWith('packs/' + pack.name + '/') || e.name.length <= ('packs/' + pack.name + '/').length)
   check(!bad, pack.file + ' has ' + bad?.name + ' outside packs/' + pack.name + '/.')
+}
+
+// Apply at packaging and submission. Previously approved games can still
+// open when their manifest predates the requirement.
+export function checkGalleryPreview(m) {
+  const total = m.game.bytes + (m.packs || []).reduce((n, p) => n + p.bytes, 0)
+  const required = m.vr === 'immersive' || (m.cabinet.form !== 'pinball' && total > 10 * 1024 * 1024)
+  if (required && !m.attract) throw new Error('Add a gameplay preview with sound (attract.mp4 or attract.webm, up to 4 MiB) beside tilt.json for immersive VR or games over 10 MiB. Repack before submitting.')
 }

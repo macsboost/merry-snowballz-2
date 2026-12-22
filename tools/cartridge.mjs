@@ -13,12 +13,13 @@ try {
   mkdirSync(join(folder, 'src'));
   mkdirSync(join(folder, 'preview'));
   copyFileSync(join(root, 'tilt.json'), join(folder, 'tilt.json'));
+  copyFileSync(join(root, 'attract.mp4'), join(folder, 'attract.mp4'));
   copyFileSync(join(root, 'index.html'), join(folder, 'src/index.html'));
   copyFileSync(join(root, 'cover.webp'), join(folder, 'preview/cover.webp'));
   const extras = join(root, 'preview');
   if (existsSync(extras)) {
     for (const name of readdirSync(extras)) {
-      if (name.endsWith('.webp') && name !== 'cover.webp') {
+      if (['marquee.webp','panel.webp'].includes(name)) {
         copyFileSync(join(extras, name), join(folder, 'preview', name));
       }
     }

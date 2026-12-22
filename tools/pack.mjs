@@ -8,7 +8,7 @@ import { join, relative, sep, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { deflateRawSync, crc32 } from 'node:zlib'
 import { createHash } from 'node:crypto'
-import { parseManifest, checkPreview, checkGame, checkPack } from './manifest.mjs'
+import { checkGalleryPreview, parseManifest, checkPreview, checkGame, checkPack } from './manifest.mjs'
 import { list, safePath } from './zip.mjs'
 import { inspectGlb } from './glb.mjs'
 
@@ -99,6 +99,7 @@ export function pack(project, { checkOnly = false } = {}) {
   }
   if (packs.length) next.packs = packs.map(p => p.stamp); else delete next.packs
   const manifest = parseManifest(next)
+  checkGalleryPreview(manifest)
   checkPreview(list(built.preview.bytes), manifest)
   checkGame(list(built.game.bytes), manifest)
   for (const [i, p] of packs.entries()) checkPack(list(p.bytes), manifest.packs[i])
