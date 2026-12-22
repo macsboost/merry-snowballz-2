@@ -26,7 +26,7 @@ The wrapper stages the single-file root build in a temporary folder and invokes 
 
 1. Use a public GitHub repository you control. Review the artwork, listing, rights and version before publishing. Sign in to [Creator Studio](https://tilt-arcade.com/?studio=1) and follow **Submit → From GitHub**. Put the ownership code from Studio in the root `.tilt-claim` file when prompted.
 2. Commit the three release files at the repository root as regular files, together with the claim. Keep the archives in the commit, even if you also attach them to a release.
-3. Create a stable GitHub release from that commit. Tag version `1.0.0` as `v1.0.0`. Make it the latest release. For updates, increase the manifest version, repack and tag a new commit.
+3. Create a stable GitHub release from that commit. Tag version `1.0.1` as `v1.0.1`. Make it the latest release. For updates, increase the manifest version, repack and tag a new commit.
 4. Test `https://tilt-arcade.com/p/OWNER/REPOSITORY` with your own repository details. This unreviewed instant link is for testing and does not record a score. Complete submission and check approval in Studio.
 
 ## Platform tests
