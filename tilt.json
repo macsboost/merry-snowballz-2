@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 3,
+  "engine": "tilt-v3",
+  "version": "1.0.0",
+  "name": "Merry Snowballz 2",
+  "genre": "Snowball fight",
+  "difficulty": "Medium",
+  "description": "Defend a twinkling neighborhood in a first-person snowball fight. Time your shield, bust snowbanks and take on Bad Santa in the North Pole courtyard.",
+  "instructions": "Aim with your mouse or touch. Press and release to throw. Hold for a stronger shot. Hold the shield button or right mouse button to block incoming snowballs. On stages 6 to 8, hit unstable snow repeatedly to trigger a mini avalanche.",
+  "primary": "#E9244B",
+  "secondary": "#50E4FA",
+  "discoverable": true,
+  "rating": "everyone",
+  "cabinet": {
+    "form": "upright",
+    "style": "retro",
+    "screen": {
+      "width": 1280,
+      "height": 720
+    }
+  },
+  "controls": {
+    "layout": "pointer",
+    "buttons": [
+      "Throw",
+      "Shield"
+    ]
+  },
+  "vr": "cabinet",
+  "display": "fullscreen",
+  "network": [],
+  "preview": {
+    "file": "preview.zip",
+    "bytes": 500104,
+    "sha256": "2a895e3f442d073c19cf3efa8705a5c3ee9a57aff83291a71224a7d3adc91c4e"
+  },
+  "game": {
+    "file": "game.zip",
+    "bytes": 536159,
+    "sha256": "17c2338bd5ae745ef516f3c2a15f359768d99fdcbc9e752662fa22f60ed85941",
+    "entry": "index.html"
+  }
+}
