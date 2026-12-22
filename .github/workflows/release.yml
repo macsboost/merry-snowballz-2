@@ -1,0 +1,21 @@
+name: Publish Evergreen Lane
+on:
+  push:
+    branches: [release/evergreen-210]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 3a0e25f8e1d6d0b526bedf63b0ea84c602acc166
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci && npm test && node tools/cartridge.mjs --check
+      - run: gh release create v2.1.0 --target 3a0e25f8e1d6d0b526bedf63b0ea84c602acc166 --title "Merry Snowballz 2 v2.1.0 • Evergreen Lane" --notes "Nine rounds, unlockable gear, rooftop avalanches, gift deliveries and immersive two-controller play. Tracking loss pauses play. Release both controllers’ triggers and grips, then squeeze to resume. Includes a ten-second gameplay preview."
+        env:
+          GH_TOKEN: ${{ github.token }}
