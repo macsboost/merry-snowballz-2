@@ -18,7 +18,7 @@ try {
   const extras = join(root, 'preview');
   if (existsSync(extras)) {
     for (const name of readdirSync(extras)) {
-      if (name.endsWith('.webp') && name !== 'cover.webp') {
+      if (['marquee.webp','panel.webp'].includes(name)) {
         copyFileSync(join(extras, name), join(folder, 'preview', name));
       }
     }

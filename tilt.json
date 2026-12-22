@@ -1,12 +1,12 @@
 {
   "schemaVersion": 3,
   "engine": "tilt-v3",
-  "version": "1.0.1",
+  "version": "2.0.0",
   "name": "Merry Snowballz 2",
   "genre": "Snowball fight",
   "difficulty": "Medium",
-  "description": "Defend a twinkling neighborhood in a first-person snowball fight. Time your shield, bust snowbanks and take on Bad Santa in the North Pole courtyard.",
-  "instructions": "Aim with your mouse or touch. Press and release to throw. Hold for a stronger shot. Hold the shield button or right mouse button to block incoming snowballs. On stages 6 to 8, hit unstable snow repeatedly to trigger a mini avalanche.",
+  "description": "Defend Evergreen Lane in nine snowball battles. Drop rooftop avalanches, deliver gifts and unlock snow guns.",
+  "instructions": "Click or flick to throw. Hold the shield or right click to defend. Hit striped eaves twice. Send gifts to gold stars. In VR swing and release trigger, raise the other shield, press A or X for gear, off-hand trigger for gifts, hold B or Y to exit.",
   "primary": "#E9244B",
   "secondary": "#50E4FA",
   "discoverable": true,
@@ -26,18 +26,19 @@
       "Shield"
     ]
   },
-  "vr": "cabinet",
+  "vr": "immersive",
   "display": "fullscreen",
   "network": [],
   "preview": {
     "file": "preview.zip",
-    "bytes": 500104,
-    "sha256": "2a895e3f442d073c19cf3efa8705a5c3ee9a57aff83291a71224a7d3adc91c4e"
+    "bytes": 217290,
+    "sha256": "c39aae42eac983ff9628daeda047f56be7fe79d210afd8dabf08d7e8b858bbd7"
   },
   "game": {
     "file": "game.zip",
-    "bytes": 536159,
-    "sha256": "17c2338bd5ae745ef516f3c2a15f359768d99fdcbc9e752662fa22f60ed85941",
+    "bytes": 157634,
+    "sha256": "a847f4f18bbf14f0f7d5774deaadfd233319d85689c5a416ce4e65323629ecf1",
     "entry": "index.html"
-  }
+  },
+  "hands": false
 }

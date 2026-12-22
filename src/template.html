@@ -1,61 +1,21 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><title>Merry Snowballz 2</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Merry Snowballz 2 • Evergreen Lane</title>
 <style>
 @font-face{font-family:L;src:url(data:font/woff2;base64,@@node_modules/@fontsource/lilita-one/files/lilita-one-latin-400-normal.woff2@@)}
-*{box-sizing:border-box;touch-action:none;user-select:none;-webkit-touch-callout:none}
-body{margin:0;background:#122b64;color:white;font:clamp(15px,2.6vmin,24px) L,sans-serif;overflow:hidden;text-align:center}
-canvas,#home,#ui,#hud,#hurt{position:absolute;inset:0;width:100%;height:100%}
-#home{--art:url(data:image/webp;base64,@@cover.webp@@);background:linear-gradient(90deg,#00194448,transparent 62%),var(--art) center/cover}
-#menu{position:absolute;top:49%;left:26%;transform:translate(-50%,-50%);width:min(49vw,89vh);font-size:min(2.9vw,5.3vh)}
-#logo{position:relative;height:auto;display:block;margin-bottom:4%;filter:drop-shadow(0 .17em .12em #06194988)}
-button{font:inherit;cursor:pointer;color:white;outline-offset:5px;border:.08em solid white;background:linear-gradient(#3389ef,#1348ae);border-radius:1em;padding:.37em .85em;box-shadow:inset 0 .08em #ffffff50,0 .14em #082960,0 .21em .4em #04183766;text-shadow:0 .07em .04em #06255080;transition:transform .12s}
-button:hover{transform:scale(1.055);filter:brightness(1.12)}button:active{transform:translateY(.1em)}
-.main{background:linear-gradient(#ff5263,#ec1037 65%,#ce0833);box-shadow:inset 0 .08em #ffffff55,0 .14em #871032,0 .21em .4em #04183766}
-#menu button{display:block;width:55%;margin:0 auto .6em}
-#menu .main{font-size:1.17em}
-#menu .select{font-size:.8em;padding:.54em}
-#menu .help{font-size:.58em;border:none;background:none;box-shadow:none;text-shadow:0 2px 5px #02133f,0 0 8px #02133f}
-svg{width:1em;height:1em;vertical-align:-.12em;fill:currentColor}
-#tools{position:absolute;right:2.5%;top:3%;display:flex;gap:.55em}
-.icon{border:2px solid #d2efff;min-width:2.25em;height:2.25em;padding:.37em;background:#08275cc9}
-#ui{background:#03194a95;backdrop-filter:blur(6px);display:grid;place-items:center}
-section{width:min(94vw,29em);max-height:94vh;overflow:auto;background:linear-gradient(#164887,#09245a);border:3px solid #baeaff;border-radius:1.5em;padding:1.2em;box-shadow:0 .5em 2em #001a44aa;touch-action:pan-y}
-section *{touch-action:pan-y}
-h1{margin:.05em 0 .4em;line-height:1;text-shadow:0 .07em #112955}
-p{margin:.65em 0;line-height:1.35}b{font-weight:400;color:#ffda60}section button{margin:.3em .15em}
-.grid{display:grid;grid-template-columns:1fr 1fr}.grid button{font-size:.88em;padding:.52em .2em;border-radius:.7em}.grid small{display:block;color:#b2edff}
-[hidden]{display:none!important}#hud,#hurt{pointer-events:none}#hud button{pointer-events:auto}
-#hud{background:linear-gradient(#07184a70,transparent 20%)}
-#life,#points,#wave,#notice,#hint{position:absolute;top:3%;text-shadow:0 2px 4px #001947,0 0 6px #00224a}
-#life{left:3%;font-size:1.45em;color:#ff4663;-webkit-text-stroke:1px white}
-#points{right:calc(3% + 3em);font-size:1.3em}
-#wave,#notice,#hint{left:50%;transform:translateX(-50%);white-space:nowrap}
-#wave{background:#082856cc;border:2px solid #86c6fc;border-radius:1em;padding:.32em .9em}
-#notice{top:18%;font-size:1.6em;color:#ffe477}
-#hint{bottom:4%;top:auto;font-size:.88em}
-#shield{position:absolute;left:4%;bottom:6%;font-size:1.55em}
-#ret{position:absolute;transform:translate(-50%,-50%);width:34px;height:34px;border:3px solid white;box-shadow:0 0 3px #00245a,inset 0 0 4px #00245a;border-radius:50%;display:grid;place-items:center}
-#ret:after{content:'';width:6px;height:6px;border-radius:50%;background:white;box-shadow:0 0 3px #112b64}
-#hurt{box-shadow:inset 0 0 13vmin 4vmin #ff214a;opacity:0}
-@media(max-aspect-ratio:1/1){#home{background-position:82% center}#menu{left:50%;top:auto;bottom:2%;transform:translateX(-50%);width:min(97vw,83vh);font-size:min(6vw,5.2vh)}#home{background-size:cover,auto 72%;background-repeat:no-repeat;background-position:center,88% top;background-image:linear-gradient(transparent 37%,#123474 72%,#071c50),var(--art)}#logo{margin-bottom:0}#wave{top:10%}#life{font-size:1.2em}#hint{bottom:1%;font-size:3.4vw}#notice{font-size:1.2em}}
-#hit{position:absolute;width:50px;height:50px;transform:translate(-50%,-50%);opacity:0}
-#hit svg{width:100%;height:100%;filter:drop-shadow(0 1px 2px #00427f)}
-#ret{transform:translate(-50%,-50%) scale(var(--charge,1))}
-#shield{min-width:54px;min-height:54px}
-#vr{font-size:.8em}#hud:not([hidden])~#tools #vr{position:fixed;right:3%;bottom:5%;opacity:.78}
-body.host #tools,body.host #life,body.host #wave,body.host #points{margin-top:40px}
-@media(max-height:480px){#tools{font-size:14px}#notice{top:21%}#hint{font-size:12px}}
-@media(max-aspect-ratio:1/1){#menu{width:min(97vw,69vh)}}
-#home{overflow:hidden}
-#home:before{content:'';position:absolute;inset:-315px -70px 0;background:radial-gradient(circle at 16px 39px,#ffffffbb 1px,transparent 3px),radial-gradient(circle at 146px 209px,#ffffff88 2px,transparent 4px),radial-gradient(circle at 250px 137px,#ffffffbb 1px,transparent 2px);background-size:326px 315px;animation:snow 7s linear infinite}
-@keyframes snow{0%{transform:translateY(0)}50%{transform:translate(24px,157.5px)}100%{transform:translateY(315px)}}
-@media(prefers-reduced-motion:reduce){#home:before{animation:none}}
-</style>
-<canvas id=game></canvas>
-<div id=home><div id=menu><canvas id=logo width=1200 height=600 aria-label="Merry Snowballz 2"></canvas>
-<button class=main id=play><svg viewBox="0 0 24 24"><path d="M5 3Q5 1 8 2L22 11Q23 12 22 13L8 22Q5 23 5 21Z"/></svg> PLAY</button>
-<button class=select id=select><svg viewBox="0 0 24 24"><path d="M2 2h9v9H2zm11 0h9v9h-9zM2 13h9v9H2zm11 0h9v9h-9z"/></svg> LEVEL SELECT</button>
-<button class=help id=help><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="white" stroke-width="2" fill="none"/><path d="M10 10h4v8h-4zm0-5h4v3h-4Z"/></svg> &nbsp; How to play</button></div></div>
-<div id=hud hidden><div id=life></div><div id=points></div><div id=wave></div><div id=notice></div><div id=hint></div><div id=ret></div><div id=hit><svg viewBox="0 0 50 50"><path fill="none" stroke="white" stroke-width="4" d="M5 5l9 9m22 0 9-9M5 45l9-9m22 0 9 9"/></svg></div><button id=shield aria-label="Shield" class=icon><svg viewBox="0 0 24 24"><path d="M12 1L2 5q0 14 10 18Q22 19 22 5zm0 4v14Q6 16 6 8Z"/></svg></button></div>
-<div id=hurt></div><div id=ui hidden><section id=panel></section></div>
-<div id=tools><button id=vr hidden>Enter VR</button><button class=icon id=sound aria-label=Sound></button><button class=icon id=full aria-label=Fullscreen><svg viewBox="0 0 24 24"><path fill="none" stroke="white" stroke-width="2.6" d="M3 9V3H9 M15 3H21V9 M21 15V21H15 M9 21H3V15"/></svg></button><button id=pause class=icon hidden aria-label=Pause><svg viewBox="0 0 24 24"><path d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg></button></div>
-<script>/*game*/</script></html>
+*{box-sizing:border-box;user-select:none;-webkit-user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent}body{margin:0;background:#162659;color:white;font:18px L,Arial;overflow:hidden;text-align:center}canvas,main,#hud{position:fixed;inset:0}main,#hud{z-index:3}main{display:flex;align-items:center;background:linear-gradient(90deg,#0a174dc9,transparent 68%)}[hidden]{display:none!important}
+article{width:55%;font-size:min(8.4vw,14vh);padding-left:4%;filter:drop-shadow(0 5px 8px #15245961)}
+h1{font:inherit;line-height:.92;margin:0 0 .32em;transform:rotate(-6deg);letter-spacing:-.045em;color:#fff;paint-order:stroke fill;-webkit-text-stroke:.11em #133877;text-shadow:0 .06em #9adeff,0 .12em #133877,0 .15em #0a2052}
+h1 i{font:inherit;display:block;color:#ff4257;-webkit-text-stroke:.09em white;font-size:.86em;letter-spacing:.01em;text-shadow:0 .065em #ba133e,0 .12em white,0 .17em #173769}h1 b{font:inherit;color:#ffdd5e;text-shadow:0 .06em #ff872e,0 .12em #133877}
+small{display:block;font:700 clamp(10px,1.8vh,16px) system-ui;letter-spacing:.22em;color:#bbf8ff;margin:0 0 1.6em}
+button,select{font:inherit;color:white;cursor:pointer;border:2px solid #addefd78;background:#102957df;border-radius:30px;padding:10px 19px;box-shadow:0 4px 0 #071f4ca3;transition:transform .15s}button:hover{filter:brightness(1.15);transform:translateY(-2px)}button:active,.on{transform:translateY(3px);background:#087b98}
+nav{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;font-size:clamp(17px,2.7vh,24px)}#go,#vr{padding:.56em 2.1em;background:linear-gradient(#ffe87c,#ffbb28);color:#4a2916;box-shadow:0 5px 0 #d66b1e,0 8px 0 #172c61;border:3px solid #fff7b0}#vr{background:#87ffec;box-shadow:0 5px #109fa9;color:#143462}
+p{font:600 clamp(12px,2vh,17px)/1.5 system-ui;margin:1.6em auto 0;max-width:90%;text-shadow:0 2px 4px #081836}
+#hud{pointer-events:none;display:flex;justify-content:space-between;align-items:flex-start;padding:max(14px,env(safe-area-inset-top)) 3%;text-shadow:0 2px 3px #0d205a;font-size:clamp(14px,2.6vh,22px)}
+#hud button{pointer-events:auto}#hud span,#msg{background:#102859cc;padding:9px 15px;border-radius:24px}#hp{color:#ff6578;letter-spacing:2px}
+footer{position:absolute;bottom:max(20px,env(safe-area-inset-bottom));left:3%;right:3%;display:flex;gap:10px}#block{margin-right:auto;background:#155696dd}#msg{position:absolute;top:15%;left:50%;transform:translateX(-50%);color:#ffeb97;width:max-content;max-width:90%}
+#opts{position:absolute;right:3%;top:4%;font-size:16px}dialog{color:white;background:#122957;border:2px solid #72caff;border-radius:26px;max-width:94vw;max-height:95dvh;touch-action:pan-y}dialog *{touch-action:pan-y}dialog::backdrop{background:#0814319c}label{display:flex;justify-content:space-between;padding:6px;gap:20px}input{touch-action:auto;accent-color:#ffcc4c}#ret{position:fixed;width:23px;height:23px;border:2px solid white;box-shadow:0 0 3px #133267,inset 0 0 4px #133267;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}#ret:after{content:'';position:absolute;width:4px;height:4px;background:white;left:8px;top:8px;border-radius:50%}
+@media(max-height:480px){article{width:65%}nav{gap:8px}nav button,#vr,#go{font-size:15px;padding:8px 14px}small{margin-bottom:10px}p{margin-top:12px}footer{bottom:10px}}@media(orientation:portrait){main{align-items:start;background:linear-gradient(#1225549e,transparent 55%)}article{margin-top:12vh;width:100%;padding:0;font-size:15.8vw}#opts{font-size:14px}#hud{font-size:14px}#hud span,#hud button{padding:10px}p{font-size:13px;background:#0c215490;border-radius:15px;padding:6px}footer{gap:6px}}
+</style></head><body>
+<canvas id="game"></canvas>
+<div id="hud" hidden><span id="score"></span><span id="wave"></span><span id="hp"></span><button id="pause">II</button><div id="msg"></div><div id="ret"></div><footer><button id="block">Shield</button><button id="gear">Mittens</button><button id="gift">Gift</button></footer></div>
+<main><article><small id="tag">★ &nbsp; EVERGREEN LANE &nbsp; ★</small><h1 id="title"><i>MERRY</i>SNOWBALLZ <b>2</b></h1><nav><button id="go">Play</button><button id="vr" hidden>Enter VR</button><button id="help">How to play</button></nav><p id="sub">Nine rounds of snowball fights &amp; rooftop mischief</p></article><button id="opts">Settings</button></main>
+<dialog id="panel"><section id="instructions"><h2>Defend Evergreen Lane</h2><p>Tap or click a rival. Hold for power, or flick up to throw.<br>Right click or hold Shield to block. Raise just before impact to return a shot. A/D move, S ducks.<br>Hit striped eaves twice to drop snow. Select Gift and aim at a gold star. Deliver all three for a bonus.<br>Switch gear with the wheel or gear button. P pauses.</p><p>Quest • Grip snow with your throwing trigger and release mid-swing. Aim guns with the controller. Raise your other hand to block. A/X changes gear. Off-hand trigger selects gifts. Off-hand grip pauses. Hold B/Y to exit.</p></section><section id="settings"><h2>Settings</h2><label>Left-handed VR<input type="checkbox" id="left"></label><label>Throw boost<input type="range" min="1" max="4" step=".1" value="2.3" id="boost"></label><label>Music<input id="music" type="range" value="55"></label><label>Effects<input id="effects" type="range" value="80"></label><label>Voices<input id="voices" type="range" value="65"></label><label>Wind<input id="wind" type="range" value="40"></label></section><br><button id="done">Got it</button></dialog><script>/*game*/</script></body></html>

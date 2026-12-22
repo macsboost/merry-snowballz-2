@@ -229,7 +229,7 @@ export function parseManifest(input) {
   const guns = ctl.layout === 'gun' ? ctl.guns ?? 1 : undefined
   const controlModel = ctl.model === undefined ? undefined : file(ctl.model, 'glb', 'controls.model')
   check(!controlModel || controlModel !== cabinet.model, 'controls.model and cabinet.model need different files.')
-  check(raw.vr === undefined || raw.vr === 'cabinet' || raw.vr === 'none', 'vr must be cabinet or none.')
+  check(raw.vr === undefined || raw.vr === 'cabinet' || raw.vr === 'none' || raw.vr === 'immersive', 'vr must be cabinet, immersive or none.')
   check(raw.display === undefined || DISPLAYS.includes(raw.display), 'display must be fullscreen or cabinet.')
   const network = raw.network ?? []
   check(Array.isArray(network) && network.length <= MAX.hosts &&
