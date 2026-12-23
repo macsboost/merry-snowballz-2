@@ -1,0 +1,21 @@
+name: Publish Evergreen Lane
+on:
+  push:
+    branches: [release/evergreen-211]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 8cf7073849f083dfeed74340a032ce7d775d168b
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci && npm test && node tools/cartridge.mjs --check
+      - run: gh release create v2.1.1 --target 8cf7073849f083dfeed74340a032ce7d775d168b --title "Merry Snowballz 2 v2.1.1 • Evergreen Lane" --notes "Look at the Arcade sign on your right for 1.5 seconds to leave. Look away to cancel. Works with either or both controllers disconnected."
+        env:
+          GH_TOKEN: ${{ github.token }}
