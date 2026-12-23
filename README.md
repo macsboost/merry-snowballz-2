@@ -1,6 +1,6 @@
-# Merry Snowballz 2 • Evergreen Lane
+# Mary’s Snowballs • Evergreen Lane
 
-Fresh R1–R9 build, version 2.1.1. This release replaces its runtime with one neighborhood, nine encounters, five articulated rivals, gift deliveries and unlockable gear. The 1.x levels and boss are outside this build.
+Fresh R1–R9 build, version 2.2.0. This release replaces its runtime with one neighborhood, nine encounters, five articulated rivals, gift deliveries and unlockable gear. The 1.x levels and boss are outside this build.
 
 ## Play
 
@@ -25,10 +25,10 @@ The new art and audio support nine rounds of Evergreen Lane. The build has no re
 
 ## Mac browser startup
 
-Version 2.1.1 checks the first WebGL frame and switches to a projected Canvas 2D view on a failed context, a blank buffer or lost graphics context. Choose **Use simple graphics** on the menu or append `#lite` to start directly in that mode. The alternate renderer uses the same combat simulation and runs on screen only. Reload without the fragment for WebXR. Settings can display frame rate.
+Version 2.2.0 checks the first WebGL frame and switches to a projected Canvas 2D view on a failed context, a blank buffer or lost graphics context. Choose **Use simple graphics** on the menu or append `#lite` to start directly in that mode. The alternate renderer uses the same combat simulation and runs on screen only. Reload without the fragment for WebXR. Settings can display frame rate.
 
 ## 2.1 art and sound edition
 
-The bundled media directory includes the title illustration, the three rendered cues, two views of the village and the character pose sheet. npm ci and npm run build use these checked-in media files directly. Scripts to regenerate the scene renders and music are optional. Run tools/sprites.py with Chromium and Playwright after adjusting its executable path, or run score.py with FluidSynth, TimGM6mb, NumPy, SciPy and FFmpeg. The browser plays the final mixes locally. The music changes on rounds four and seven. Rivals use pitched vocal effects without recorded dialogue.
+The bundled root cover.webp supplies the title illustration. The media directory includes, the three rendered cues, two views of the village and the character pose sheet. npm ci and npm run build use these checked-in media files directly. Scripts to regenerate the scene renders and music are optional. Run tools/sprites.py with Chromium and Playwright after adjusting its executable path, or run score.py with FluidSynth, TimGM6mb, NumPy, SciPy and FFmpeg. The browser plays the final mixes locally. The music changes on rounds four and seven. Rivals use pitched vocal effects without recorded dialogue.
 
 The Mac compatibility export sets the data-lite attribute on the root HTML element. Use the regular build to enter WebXR on an HTTPS origin with headset controllers.

@@ -1,11 +1,11 @@
 {
   "schemaVersion": 3,
   "engine": "tilt-v3",
-  "version": "2.1.1",
-  "name": "Merry Snowballz 2",
+  "version": "2.2.0",
+  "name": "Mary’s Snowballs • Evergreen Lane",
   "genre": "Snowball fight",
   "difficulty": "Medium",
-  "description": "Defend Evergreen Lane in nine snowball battles. Drop rooftop avalanches, deliver gifts and unlock snow guns.",
+  "description": "Play as Mary in nine snowball battles on Evergreen Lane. Trigger rooftop avalanches, deliver gifts and unlock snow guns.",
   "instructions": "Click or flick to throw. Hold the shield or right click to defend. Hit striped eaves twice. Send gifts to gold stars. In VR use both controllers. After tracking loss release controls then squeeze a grip to resume. Swing and release trigger, raise the other shield, press A or X for gear, off-hand trigger for gifts, look at the Arcade sign on your right for 1.5 seconds to exit.",
   "primary": "#E9244B",
   "secondary": "#50E4FA",
@@ -31,13 +31,13 @@
   "network": [],
   "preview": {
     "file": "preview.zip",
-    "bytes": 304468,
-    "sha256": "53ececd3f159e74471397296945053e0a12689d4152ddc2e473ea01dd3f2ac4a"
+    "bytes": 448548,
+    "sha256": "4496960997c875eba182d2afc9a2b63a6c9b6a9da50906147f34a95f49d88740"
   },
   "game": {
     "file": "game.zip",
-    "bytes": 3140699,
-    "sha256": "76ef0556a2814692e8bebe52546c2a2fe20b9cc8bba8900566e48a92cfd96b85",
+    "bytes": 2740863,
+    "sha256": "4e4ae1bffd00743c9f49de08d59c301ee6e70a3cef32ea66171cb1e0d8e87304",
     "entry": "index.html"
   },
   "hands": false,

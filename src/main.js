@@ -1100,7 +1100,7 @@ let lastText = '';
 function hudXR() {
   let a =
     mode === 'play'
-      ? '♥ ' +
+      ? 'Mary  ♥ ' +
         hp +
         '     •     ' +
         score +
