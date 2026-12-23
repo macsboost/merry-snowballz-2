@@ -1,12 +1,12 @@
 {
   "schemaVersion": 3,
   "engine": "tilt-v3",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "name": "Mary’s Snowballs • Evergreen Lane",
   "genre": "Snowball fight",
   "difficulty": "Medium",
   "description": "Play as Mary in nine snowball battles on Evergreen Lane. Trigger rooftop avalanches, deliver gifts and unlock snow guns.",
-  "instructions": "Click or flick to throw. Hold the shield or right click to defend. Hit striped eaves twice. Send gifts to gold stars. In VR use both controllers. After tracking loss release controls then squeeze a grip to resume. Swing and release trigger, raise the other shield, press A or X for gear, off-hand trigger for gifts, look at the Arcade sign on your right for 1.5 seconds to exit.",
+  "instructions": "Click or flick to throw. Select Left-handed throwing in Settings. In VR swing overhand or underhand and release the trigger. Pause with the shield grip and press B or Y to swap hands. Release all buttons before resuming. A or X changes gear. Hit striped eaves twice and send gifts to stars. Look at the Arcade sign for 1.5 seconds to exit.",
   "primary": "#E9244B",
   "secondary": "#50E4FA",
   "discoverable": true,
@@ -36,8 +36,8 @@
   },
   "game": {
     "file": "game.zip",
-    "bytes": 2740863,
-    "sha256": "4e4ae1bffd00743c9f49de08d59c301ee6e70a3cef32ea66171cb1e0d8e87304",
+    "bytes": 2742229,
+    "sha256": "7d1f0ad252f04aed29a52788d77d7e0870ed0c404b052e4fd66382c4039e2ca7",
     "entry": "index.html"
   },
   "hands": false,

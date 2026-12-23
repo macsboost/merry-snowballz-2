@@ -23,7 +23,7 @@ import {
 } from './art.js';
 import { rivals, makeKids, pose } from './kids.js';
 import { audio, fx, hush, music } from './audio.js';
-import { dt, advance, toss, arc, distance } from './physics.js';
+import { dt, advance, toss, arc, distance, palmAngle, screenThrow } from './physics.js';
 import { setupTilt } from './tilt.js';
 import { paintLite } from './lite.js';
 let lite =
@@ -115,6 +115,17 @@ let mode = 'menu',
   xrDir = V(),
   notice = '',
   until = 0;
+let lastThrow = -1, palm = 0;
+const side = () => $('left').checked ? -1 : 1;
+function setHand(left) {
+  $('left').checked = left;
+  document.body.classList.toggle('southpaw', left);
+  try { localStorage.setItem('evergreen.throwHand', left ? 'left' : 'right'); } catch {}
+  resetInput();
+  palm = 0;
+  lastThrow = -1;
+}
+$('left').onchange = () => setHand($('left').checked);
 const show = (s, len = 2) => {
   notice = s;
   until = clock + len;
@@ -266,6 +277,19 @@ function parcel(p) {
   return bake(g);
 }
 let present = parcel(hand);
+let savedLeft = false;
+try { savedLeft = localStorage.getItem('evergreen.throwHand') === 'left'; } catch {}
+setHand(savedLeft);
+function poseHand() {
+  const manual = gift || gear < 2;
+  const angle = manual ? palm : 0;
+  mitten.scale.set(side(), manual ? -1 : 1, 1);
+  mitten.rotation.z = angle * side();
+  for (const item of [snowball, present]) {
+    const d = item === present ? 0.114 : 0.09;
+    item.position.set(side()*Math.sin(angle)*d,-Math.cos(angle)*d,-0.105);
+  }
+}
 present.scale.setScalar(0.59);
 present.position.set(0, 0.114, -0.084);
 const twin = gun.clone();
@@ -807,6 +831,7 @@ function start() {
     cool =
       0;
   hp = 5;
+  lastThrow = -1;
   resetInput();
   tilt.start();
   layout();
@@ -891,6 +916,11 @@ function launch(flick = 0, velocity) {
     auto = k >= 2,
     p = hand.position.clone(),
     v;
+  if (!auto) {
+    poseHand();
+    p.copy((gift ? present : snowball).getWorldPosition(V()));
+    lastThrow = clock;
+  }
   if (session) {
     if (k === 6 && autoSide < 0 && twin.visible) {
       p.copy(twin.position);
@@ -1109,13 +1139,14 @@ function hudXR() {
         ' / 9     •     ' +
         (gift ? 'Gift' : names[gear])
       : mode === 'pause'
-        ? 'Paused'
+        ? (side() < 0 ? 'Left hand' : 'Right hand') + '  •  Paused'
         : score + ' points';
   let b =
     mode === 'play'
       ? clock < until
         ? notice
         : 'A / X   Gear      •      Off trigger   Gift      •      Grip   Pause'
+      : mode === 'pause' ? 'B / Y   Switch hands     •     Shield grip   Resume'
       : mode === 'end' && tilt.embedded
         ? 'Look right to return to Arcade'
         : 'Trigger to continue    •    Look right to exit';
@@ -1240,6 +1271,7 @@ function tracked(frame, t, delta) {
       obj = off ? shield : hand;
 
     keys.gear ||= btn(4);
+    keys.swap ||= btn(5);
     if (off) {
       offSeen = true;
       shieldVel
@@ -1263,6 +1295,7 @@ function tracked(frame, t, delta) {
       seen = true;
       hand.position.copy(grip.transform.position);
       hand.quaternion.copy(ray.transform.orientation);
+      palm = palmAngle(hand.position.y-player.y, palm, delta);
       xrDir.set(0, 0, -1).applyQuaternion(hand.quaternion);
       track.push({ t, p: hand.position.clone() });
       track = track.filter((a) => t - a.t < 128);
@@ -1284,6 +1317,11 @@ function tracked(frame, t, delta) {
   if (mode === 'play') block(raisedLid);
   else { track = []; shieldVel.set(0,0,0); }
   let edge = (k) => keys[k] && !prev[k];
+  if (mode === 'pause' && edge('swap')) {
+    setHand(side() > 0);
+    gate.reset();
+    return;
+  }
   if (edge('pause')) mode === 'play' ? pause() : resume();
   else if (mode === 'play') {
     if (edge('gear')) choose(gear + 1);
@@ -1332,10 +1370,15 @@ function screen(h) {
   shieldVel.set(0, 0, 0);
   let w = Math.tan((cam.fov * Math.PI) / 360),
     u = Math.min(0.67, w * cam.aspect * 0.68);
-  hand.position.copy(player).add(V(u * 0.74, -w * 0.49, -0.81));
+  palm = 0;
+  if (gear < 2 || gift) {
+    const a = screenThrow(side(), firing ? charge : 0, clock-lastThrow);
+    hand.position.copy(player).add(V(u*a.x, w*a.y, a.z));
+    hand.rotation.set(a.pitch,side()*0.29,-side()*0.21);
+  } else hand.position.copy(player).add(V(side()*u*0.74,-w*0.49,-0.81));
   shield.position
     .copy(player)
-    .add(guard ? V(0, -0.226, -0.8) : V(-u * 1.32, -w * 1.22, -1));
+    .add(guard ? V(0, -0.226, -0.8) : V(-side() * u * 1.32, -w * 1.22, -1));
   let ret = $('ret');
   ret.style.left = aimX + 'px';
   ret.style.top = aimY + 'px';
@@ -1394,9 +1437,10 @@ function frame(t, frameXR) {
       }
       shield.visible = false;
     }
+    poseHand();
     gun.visible = gear > 1 && !gift;
     snowball.visible = !gift && gear < 2 && cool <= 0 && (!session || firing);
-    present.visible = gift;
+    present.visible = gift && cool <= 0;
     casing.material.color.set(colors[gear]);
     barrels.forEach(
       (b, i) => (b.visible = i < [1, 1, 1, 2, 3, 1, 2, 6, 4][gear]),
@@ -1449,6 +1493,8 @@ function frame(t, frameXR) {
       gift,
       guard,
       craters,
+      side: side(),
+      loaded: snowball.visible || present.visible,
       twin,
     });
   $('boot').hidden = true;

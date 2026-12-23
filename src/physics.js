@@ -44,3 +44,22 @@ export function distance(a, b, c) {
     )
     .length();
 }
+
+// Ball starts below the palm for a high throw. A low, rising swing
+// turns the palm up. The pose never overrides the measured release speed.
+export function palmAngle(height, previous, elapsed) {
+  const amount = Math.max(0, Math.min(1, (-height - 0.26) / 0.32));
+  const target = Math.PI * amount * amount * (3 - 2 * amount);
+  return previous + (target - previous) * (1 - Math.exp(-24 * elapsed));
+}
+export function screenThrow(side, charge, age) {
+  const wind = Math.min(1, charge * 5);
+  const stroke = Math.max(0, 1 - age / 0.29);
+  const sweep = Math.sin(stroke * Math.PI);
+  return {
+    x: side * (0.89 + wind * 0.02 - sweep * 0.27),
+    y: 0.33 + wind * 0.15 + stroke * 0.12 - sweep * 0.64,
+    z: -0.84 + wind * 0.06 - sweep * 0.23,
+    pitch: 0.22 + wind * 0.69 - sweep * 0.68,
+  };
+}

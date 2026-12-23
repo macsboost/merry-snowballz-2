@@ -1,8 +1,9 @@
 # Mary’s Snowballs • Evergreen Lane
 
-Fresh R1–R9 build, version 2.2.0. This release replaces its runtime with one neighborhood, nine encounters, five articulated rivals, gift deliveries and unlockable gear. The 1.x levels and boss are outside this build.
+Fresh R1–R9 build, version 2.3.0. This release replaces its runtime with one neighborhood, nine encounters, five articulated rivals, gift deliveries and unlockable gear. The 1.x levels and boss are outside this build.
 
 ## Play
+- Settings → Left-handed throwing swaps the mitten, shield and controls. Use overhand or underhand swings in VR. Pause with the shield grip, press B or Y to switch sides, release all buttons and squeeze the new shield grip to resume.
 
 Open index.html in a modern WebGL2 browser. For phones and Quest use a top-level HTTPS page or the reviewed Tilt immersive player. The arcade preview can run on screen. The headset needs two tracked controllers and local-floor support.
 
@@ -25,7 +26,7 @@ The new art and audio support nine rounds of Evergreen Lane. The build has no re
 
 ## Mac browser startup
 
-Version 2.2.0 checks the first WebGL frame and switches to a projected Canvas 2D view on a failed context, a blank buffer or lost graphics context. Choose **Use simple graphics** on the menu or append `#lite` to start directly in that mode. The alternate renderer uses the same combat simulation and runs on screen only. Reload without the fragment for WebXR. Settings can display frame rate.
+Version 2.3.0 checks the first WebGL frame and switches to a projected Canvas 2D view on a failed context, a blank buffer or lost graphics context. Choose **Use simple graphics** on the menu or append `#lite` to start directly in that mode. The alternate renderer uses the same combat simulation and runs on screen only. Reload without the fragment for WebXR. Settings can display frame rate.
 
 ## 2.1 art and sound edition
 

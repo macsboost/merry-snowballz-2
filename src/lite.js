@@ -5,7 +5,7 @@ export function paintLite(
   canvas,
   cam,
   t,
-  { hand, shield, shots, dust, gear, gift, guard, craters, twin },
+  { hand, shield, shots, dust, gear, gift, guard, craters, twin, side, loaded },
 ) {
   const c = canvas.getContext('2d'),
     w = canvas.width,
@@ -210,21 +210,28 @@ export function paintLite(
   for (let o of [hand, twin])
     if (o.visible)
       place(o.position, () => {
+        c.scale(o === twin ? -side : side, 1);
+        if (gift || gear < 2) {
+          c.rotate(0.43 + hand.rotation.x * 0.58);
+          oval(0.06,-0.17,0.087,0.15,red);
+          oval(0.04,-0.092,0.107,0.046,snow);
+          if (loaded) {
+            c.save();
+            c.translate(-0.03,0.095);
+            if (gift) box();
+            else oval(0,0,0.094,0.094,shade(-0.1,0.1,'#fff','#97c6eb'));
+            c.restore();
+          }
+          oval(0,-0.02,0.117,0.081,shade(-0.1,0.06,'#ff5052','#9e0931'));
+          oval(-0.089,0.032,0.044,0.068,red);
+          return;
+        }
         c.rotate(0.28);
         oval(0, 0.12, 0.098, 0.12, red);
         oval(0, 0.07, 0.116, 0.052, snow);
         oval(0, -0.021, 0.114, 0.121, shade(-0.13, 0.11, '#ff4d45', '#9e0931'));
         oval(-0.096, -0.063, 0.045, 0.082, red);
-        if (gift) box();
-        else if (gear < 2)
-          oval(
-            0,
-            -0.13,
-            0.103,
-            0.103,
-            shade(-0.235, -0.036, '#fff', '#9fc4eb'),
-          );
-        else {
+        {
           rect(-0.096, -0.229, 0.192, 0.264, ink);
           rect(-0.093, -0.21, 0.186, 0.185, colors[gear % 5]);
           oval(0, -0.056, 0.09, 0.085, gold);

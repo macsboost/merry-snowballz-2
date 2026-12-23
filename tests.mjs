@@ -70,10 +70,34 @@ console.log(
 );
 import {ControllerGate} from './src/tracking.js';
 const gate = new ControllerGate();
-for (const key of ['fire','pause','gear','gift']) {
+for (const key of ['fire','pause','gear','gift','swap']) {
   assert.equal(gate.sample(false,{}),'missing');
   assert.equal(gate.sample(true,{[key]:true}),'release');
   assert.equal(gate.sample(true,{}),'ready');
   assert.equal(gate.sample(true,{[key]:true}),'live');
 }
 console.log('Controller recovery and neutral checks passed');
+import {palmAngle, screenThrow} from './src/physics.js';
+for (const hz of [60,72,90,120]) {
+  for (const side of [-1,1]) {
+    for (const high of [false,true]) {
+      let palm=high?Math.PI:0;
+      const track=[];
+      for(let i=0;i<hz*0.3;i++){
+        const t=i/hz;
+        const y=high?1.96-1.8*t:0.52+1.8*t;
+        palm=palmAngle(y-1.65,palm,1/hz);
+        track.push({t:t*1000,p:v(side*0.35,y,-4*t)});
+      }
+      assert(high?palm<0.1:palm>3.04);
+      const speed=toss(track,2.3,v(0,0,-1));
+      assert(speed.z < -9 && (high?speed.y < -4:speed.y > 4));
+    }
+  }
+}
+for(const age of [0,0.14,0.29,1]){
+ const a=screenThrow(-1,0,age),b=screenThrow(1,0,age);
+ assert.deepEqual(a,{...b,x:-b.x});
+}
+assert(screenThrow(1,0,0.14).y<0 && screenThrow(1,0.25,1).y>0);
+console.log('Both hands, mirrored screen poses and 16 VR swing paths passed.');
