@@ -1,12 +1,12 @@
 {
   "schemaVersion": 3,
   "engine": "tilt-v3",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "name": "Merry Snowballz 2",
   "genre": "Snowball fight",
   "difficulty": "Medium",
   "description": "Defend Evergreen Lane in nine snowball battles. Drop rooftop avalanches, deliver gifts and unlock snow guns.",
-  "instructions": "Click or flick to throw. Hold the shield or right click to defend. Hit striped eaves twice. Send gifts to gold stars. In VR use both controllers. After tracking loss release controls then squeeze a grip to resume. Swing and release trigger, raise the other shield, press A or X for gear, off-hand trigger for gifts, hold B or Y to exit.",
+  "instructions": "Click or flick to throw. Hold the shield or right click to defend. Hit striped eaves twice. Send gifts to gold stars. In VR use both controllers. After tracking loss release controls then squeeze a grip to resume. Swing and release trigger, raise the other shield, press A or X for gear, off-hand trigger for gifts, look at the Arcade sign on your right for 1.5 seconds to exit.",
   "primary": "#E9244B",
   "secondary": "#50E4FA",
   "discoverable": true,
@@ -36,8 +36,8 @@
   },
   "game": {
     "file": "game.zip",
-    "bytes": 3140355,
-    "sha256": "7a82b7b080d647711726d9299ef5e1d05330f97018f89078c7d7936678c4b2fa",
+    "bytes": 3140699,
+    "sha256": "76ef0556a2814692e8bebe52546c2a2fe20b9cc8bba8900566e48a92cfd96b85",
     "entry": "index.html"
   },
   "hands": false,

@@ -1054,6 +1054,48 @@ const hud = new T.Mesh(
 hud.renderOrder = 30;
 cam.add(hud);
 world.add(cam);
+// The target follows head position but stays to the right of the arena.
+// It can be used even while tracking has been lost on both controllers.
+const exitCanvas = document.createElement('canvas');
+exitCanvas.width = 512;
+exitCanvas.height = 192;
+const pen = exitCanvas.getContext('2d');
+const exitMap = new T.CanvasTexture(exitCanvas);
+exitMap.colorSpace = T.SRGBColorSpace;
+exitMap.generateMipmaps = false;
+exitMap.minFilter = T.LinearFilter;
+const exitSign = new T.Mesh(new T.PlaneGeometry(.66,.2475),
+  new T.MeshBasicMaterial({map:exitMap,depthTest:false,depthWrite:false}));
+exitSign.visible = false;
+exitSign.renderOrder = 32;
+world.add(exitSign);
+const exitOffset = V(1.1,.25,-1.3), exitForward = V(), exitQ = new T.Quaternion();
+let lastExitFrame = 0, lastExitStep = -1;
+function exitTarget(pose,t) {
+  exitSign.position.copy(player).add(exitOffset);
+  exitSign.lookAt(player);
+  exitForward.set(0,0,-1).applyQuaternion(exitQ.copy(pose.transform.orientation));
+  const looking = exitForward.dot(exitOffset)/exitOffset.length() > .996;
+  if(!looking||t-lastExitFrame>500) backTime=0;
+  lastExitFrame=t;
+  if(looking&&!backTime)backTime=t;
+  const progress=looking?(t-backTime)/1500:0;
+  const step=Math.floor(progress*48);
+  if(step!==lastExitStep){
+    lastExitStep=step;
+    pen.fillStyle='#0a2048'; pen.fillRect(0,0,512,192);
+    pen.fillStyle='#fff'; pen.textAlign='center';pen.font='52px L, sans-serif';
+    pen.fillText('ARCADE',256,72);
+    pen.font='32px L, sans-serif';pen.fillText('Look here for 1.5s',256,127);
+    pen.fillStyle='#385579';pen.fillRect(30,151,452,16);
+    pen.fillStyle='#c3fc4e';pen.fillRect(30,151,452*Math.min(1,progress),16);
+    exitMap.needsUpdate=true;
+  }
+  if(progress<1)return false;
+  backTime=0;
+  session.end().catch(()=>{});
+  return true;
+}
 let lastText = '';
 function hudXR() {
   let a =
@@ -1075,8 +1117,8 @@ function hudXR() {
         ? notice
         : 'A / X   Gear      •      Off trigger   Gift      •      Grip   Pause'
       : mode === 'end' && tilt.embedded
-        ? 'Hold B / Y to return'
-        : 'Trigger to continue    •    Hold B / Y to exit';
+        ? 'Look right to return to Arcade'
+        : 'Trigger to continue    •    Look right to exit';
   if ($('counter').checked && clock >= until)
     b =
       fps +
@@ -1089,7 +1131,7 @@ function hudXR() {
       ' deliveries';
   if (trackingHint && mode !== 'end') {
     a = trackingHint;
-    b = 'Hold B / Y to exit';
+    b = 'Look right to exit';
   }
   hud.position.set(0, mode === 'play' ? 0.68 : 0, -1.75);
   if (a + b === lastText) return;
@@ -1184,13 +1226,12 @@ function tracked(frame, t, delta) {
     return;
   }
   player.copy(pose.transform.position);
-  let back = false,
-    seen = false,
+  if(exitTarget(pose,t))return;
+  let seen = false,
     offSeen = false,
     keys = {};
   for (let c of session.inputSources) {
     if (!c.gamepad || c.hand || !['left','right'].includes(c.handedness)) continue;
-    back ||= !!c.gamepad.buttons[5]?.pressed;
     let grip = c.gripSpace && frame.getPose(c.gripSpace, space),
       ray = frame.getPose(c.targetRaySpace, space);
     if (!grip || !ray) continue;
@@ -1228,13 +1269,6 @@ function tracked(frame, t, delta) {
       keys.fire = btn(0);
     }
   }
-  if (back) {
-    if (!backTime) backTime = t;
-    if (t - backTime > 1100) {
-      session.end().catch(() => {});
-      return;
-    }
-  } else backTime = 0;
   const raisedLid = keys.guard;
   delete keys.guard;
   if (!seen || !offSeen) { loseTracking(); return; }
@@ -1335,7 +1369,7 @@ function frame(t, frameXR) {
 
   let h = Math.max(0, Math.min(0.075, (t - last) * 0.001));
   last = t;
-  hud.visible = !!session;
+  exitSign.visible = hud.visible = !!session;
   if (session && frameXR) {
     tracked(frameXR, t, h);
     hudXR();

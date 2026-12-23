@@ -1,13 +1,13 @@
 # Merry Snowballz 2 • Evergreen Lane
 
-Fresh R1–R9 build, version 2.1.0. This release replaces its runtime with one neighborhood, nine encounters, five articulated rivals, gift deliveries and unlockable gear. The 1.x levels and boss are outside this build.
+Fresh R1–R9 build, version 2.1.1. This release replaces its runtime with one neighborhood, nine encounters, five articulated rivals, gift deliveries and unlockable gear. The 1.x levels and boss are outside this build.
 
 ## Play
 
 Open index.html in a modern WebGL2 browser. For phones and Quest use a top-level HTTPS page or the reviewed Tilt immersive player. The arcade preview can run on screen. The headset needs two tracked controllers and local-floor support.
 
 - Click or tap an opponent. Hold for a faster shot or flick up. Right mouse or Shield blocks. Raise within 310 ms of impact to return a shot. Space throws, A/D move, S ducks, G selects gifts, number keys or the wheel switch gear, P pauses.
-- On Quest use Enter VR. Hold the throwing trigger, swing and release, or squeeze to fire an unlocked gun. Raise and angle the opposite controller to guard. Tap its trigger to select gifts, its grip to pause. A or X cycles weapons. Hold B or Y for 1.1 seconds to leave. Select left-handed mode and throw gain under Settings before entering.
+- On Quest use Enter VR. Hold the throwing trigger, swing and release, or squeeze to fire an unlocked gun. Raise and angle the opposite controller to guard. Tap its trigger to select gifts, its grip to pause. A or X cycles weapons. Look at the Arcade sign on the right for 1.5 seconds to leave. Look away to cancel. Select left-handed mode and throw gain under Settings before entering.
 - If either controller loses tracking, play pauses. Release both grips and triggers, then squeeze a grip or trigger to resume. The first squeeze is consumed.
 - Hit a striped roof twice. A primed adjacent roof can also fall. Deliver to the three gold stars each round for a 2,500 point bonus. The final clear gives three extra seconds for deliveries.
 - Each round adds a tier in order. Mittens, faster packing, pistol, repeater, triple spread, freeze, twin fire, Gatling and heavy avalanche launcher. Hold to repeat on rounds 4, 7 and 8. One heart returns between rounds.
@@ -25,7 +25,7 @@ The new art and audio support nine rounds of Evergreen Lane. The build has no re
 
 ## Mac browser startup
 
-Version 2.1.0 checks the first WebGL frame and switches to a projected Canvas 2D view on a failed context, a blank buffer or lost graphics context. Choose **Use simple graphics** on the menu or append `#lite` to start directly in that mode. The alternate renderer uses the same combat simulation and runs on screen only. Reload without the fragment for WebXR. Settings can display frame rate.
+Version 2.1.1 checks the first WebGL frame and switches to a projected Canvas 2D view on a failed context, a blank buffer or lost graphics context. Choose **Use simple graphics** on the menu or append `#lite` to start directly in that mode. The alternate renderer uses the same combat simulation and runs on screen only. Reload without the fragment for WebXR. Settings can display frame rate.
 
 ## 2.1 art and sound edition
 
