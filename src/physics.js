@@ -52,14 +52,19 @@ export function palmAngle(height, previous, elapsed) {
   const target = Math.PI * amount * amount * (3 - 2 * amount);
   return previous + (target - previous) * (1 - Math.exp(-24 * elapsed));
 }
-export function screenThrow(side, charge, age) {
-  const wind = Math.min(1, charge * 5);
-  const stroke = Math.max(0, 1 - age / 0.29);
-  const sweep = Math.sin(stroke * Math.PI);
-  return {
-    x: side * (0.89 + wind * 0.02 - sweep * 0.27),
-    y: 0.33 + wind * 0.15 + stroke * 0.12 - sweep * 0.64,
-    z: -0.84 + wind * 0.06 - sweep * 0.23,
-    pitch: 0.22 + wind * 0.69 - sweep * 0.68,
-  };
+// Shoulder-relative keyframes. The elbow moves forward before the wrist.
+export function screenThrow(side, wind, age) {
+  const ready=[.90,.15,-.82,.67,.99,-.31,-.49,.31];
+  const set=[.73,.46,-.69,1.15,.98,.02,-.48,.38];
+  const lead=[.72,.53,-.71,1.18,.79,.14,-.64,.48];
+  const release=[.46,.39,-.93,.38,.58,.14,-.60,.46];
+  const finish=[-.08,-.42,-.91,-.67,.28,-.18,-.55,.63];
+  const blend=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*Math.max(0,Math.min(1,t)));
+  const ease=t=>t*t*(3-2*t);
+  const rest=blend(ready,set,ease(Math.min(1,wind)));
+  const q=age<-.068?blend(rest,lead,ease((age+.14)/.072)):
+    age<0?blend(lead,release,((age+.068)/.068)**1.6):
+    age<.145?blend(release,finish,1-(1-age/.145)**2):
+    age<.38?blend(finish,rest,ease((age-.145)/.235)):rest;
+  return {x:q[0]*side,y:q[1],z:q[2],pitch:q[3],ex:side*q[4],ey:q[5],ez:q[6],yaw:side*q[7]};
 }

@@ -1,6 +1,6 @@
 # Mary’s Snowballs • Evergreen Lane
 
-Fresh R1–R9 build, version 2.3.0. This release replaces its runtime with one neighborhood, nine encounters, five articulated rivals, gift deliveries and unlockable gear. The 1.x levels and boss are outside this build.
+Fresh R1–R9 build, version 2.4.0. This release replaces its runtime with one neighborhood, nine encounters, five articulated rivals, gift deliveries and unlockable gear. The 1.x levels and boss are outside this build.
 
 ## Play
 - Settings → Left-handed throwing swaps the mitten, shield and controls. Use overhand or underhand swings in VR. Pause with the shield grip, press B or Y to switch sides, release all buttons and squeeze the new shield grip to resume.
@@ -26,10 +26,16 @@ The new art and audio support nine rounds of Evergreen Lane. The build has no re
 
 ## Mac browser startup
 
-Version 2.3.0 checks the first WebGL frame and switches to a projected Canvas 2D view on a failed context, a blank buffer or lost graphics context. Choose **Use simple graphics** on the menu or append `#lite` to start directly in that mode. The alternate renderer uses the same combat simulation and runs on screen only. Reload without the fragment for WebXR. Settings can display frame rate.
+Version 2.4.0 checks the first WebGL frame and switches to a projected Canvas 2D view on a failed context, a blank buffer or lost graphics context. Choose **Use simple graphics** on the menu or append `#lite` to start directly in that mode. The alternate renderer uses the same combat simulation and runs on screen only. Reload without the fragment for WebXR. Settings can display frame rate.
 
 ## 2.1 art and sound edition
 
 The bundled root cover.webp supplies the title illustration. The media directory includes, the three rendered cues, two views of the village and the character pose sheet. npm ci and npm run build use these checked-in media files directly. Scripts to regenerate the scene renders and music are optional. Run tools/sprites.py with Chromium and Playwright after adjusting its executable path, or run score.py with FluidSynth, TimGM6mb, NumPy, SciPy and FFmpeg. The browser plays the final mixes locally. The music changes on rounds four and seven. Rivals use pitched vocal effects without recorded dialogue.
 
 The Mac compatibility export sets the data-lite attribute on the root HTML element. Use the regular build to enter WebXR on an HTTPS origin with headset controllers.
+
+## Cabinet play in 2.4.0
+
+Tap Play or press A (Space). Aim with arrows or pointer. Hold and release to pitch from the shoulder. B (X on keyboard) raises the shield. Tap the gear or gift button to switch equipment. Tap the handedness button on the title screen to mirror the arm. In a reviewed immersive launch, choose Play in VR if the browser needs a new gesture. Controller motion drives both overhand and underhand throws.
+
+Check the hidden frame through Tilt's capture and clock with WebGL on and off. Verify the title, score, aimed throw, shield press and release, pause and resume, then round-trip through fullscreen. Run node tests.mjs to check the pitch phases, both hands, swing paths and view routing.

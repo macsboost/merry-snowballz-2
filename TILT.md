@@ -1,4 +1,4 @@
-# Tilt Arcade 2.3.0
+# Tilt Arcade 2.4.0
 
 The schema 3 manifest opts into immersive VR. A reviewed player must grant tilt.capabilities.immersive. Enter VR requests a new immersive-vr session on a user gesture. The game handles tracked controllers, pause and end, score reporting, and returning to the host on exit. Cabinet and ordinary browser launches retain pointer play.
 

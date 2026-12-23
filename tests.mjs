@@ -97,7 +97,17 @@ for (const hz of [60,72,90,120]) {
 }
 for(const age of [0,0.14,0.29,1]){
  const a=screenThrow(-1,0,age),b=screenThrow(1,0,age);
- assert.deepEqual(a,{...b,x:-b.x});
+ assert.deepEqual(a,{...b,x:-b.x,ex:-b.ex,yaw:-b.yaw});
 }
 assert(screenThrow(1,0,0.14).y<0 && screenThrow(1,0.25,1).y>0);
 console.log('Both hands, mirrored screen poses and 16 VR swing paths passed.');
+const wind=screenThrow(1,1,-.14),lead=screenThrow(1,1,-.068),release=screenThrow(1,0,0),finish=screenThrow(1,0,.145);
+assert(lead.ez<wind.ez && lead.y>wind.y && release.y>0 && release.z<lead.z && finish.x<0 && finish.y<0);
+const host=window.tilt;
+host.mode='cabinet';
+for(const [view,immersive,want] of [['cabinet',false,'cabinet'],['fullscreen',false,'fullscreen'],['vr',false,'cabinet'],['vr',true,'immersive']]){
+ host.capabilities={view,immersive};
+ listeners.capabilities();
+ assert.equal(bridge.view,want);
+}
+console.log('Pitch, cabinet, fullscreen, virtual screen and approved immersive routing passed');

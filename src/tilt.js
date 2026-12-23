@@ -8,12 +8,13 @@ export function setupTilt(callbacks = {}) {
     last = -1;
   const pulse = { strength: 0, duration: 0, hand: 'both' };
 
-  // A screen player's Camera button resizes the original DOM iframe. The
-  // external headset session instead displays a copy of the largest canvas.
+  // mode describes the loader handshake, not the live camera or XR permission.
   function readView() {
-    if (host?.mode === 'cabinet' || host?.capabilities?.view === 'vr')
-      return 'vr';
-    return host?.capabilities?.view === 'cabinet' ? 'cabinet' : 'fullscreen';
+    const caps=host?.capabilities;
+    if(caps?.immersive===true)return 'immersive';
+    if(caps?.view==='fullscreen')return 'fullscreen';
+    if(caps?.view==='cabinet'||caps?.view==='vr'||host?.mode==='cabinet')return 'cabinet';
+    return 'fullscreen';
   }
   let view = readView();
   function updateView() {

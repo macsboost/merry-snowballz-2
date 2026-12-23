@@ -5,7 +5,7 @@ export function paintLite(
   canvas,
   cam,
   t,
-  { hand, shield, shots, dust, gear, gift, guard, craters, twin, side, loaded },
+  { hand, shield, shots, dust, gear, gift, guard, craters, twin, side, loaded, sleeve },
 ) {
   const c = canvas.getContext('2d'),
     w = canvas.width,
@@ -207,14 +207,24 @@ export function paintLite(
       ((1 + (i % 2)) * h) / 800,
       '#ffffffb0',
     );
+  if(sleeve){
+    const [s,e,r]=sleeve.map(project);
+    const [x,y,z]=project(hand.position);
+    c.save();c.lineCap='round';
+    for(const [a,b,col] of [[s,e,'#971236'],[e,r,'#b80f38'],[r,[x,y],red]]){
+      c.strokeStyle=col;c.lineWidth=z*.16;
+      c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke();
+    }
+    c.restore();
+  }
   for (let o of [hand, twin])
     if (o.visible)
       place(o.position, () => {
         c.scale(o === twin ? -side : side, 1);
         if (gift || gear < 2) {
-          c.rotate(0.43 + hand.rotation.x * 0.58);
-          oval(0.06,-0.17,0.087,0.15,red);
-          oval(0.04,-0.092,0.107,0.046,snow);
+          c.rotate(-0.55 + hand.rotation.x * 0.45);
+          
+          oval(0.075,0.004,0.052,0.093,snow);
           if (loaded) {
             c.save();
             c.translate(-0.03,0.095);

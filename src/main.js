@@ -1,3 +1,4 @@
+import {makeCabinet} from './cabinet.js';
 import { ControllerGate } from './tracking.js';
 const gate = new ControllerGate();
 let trackingHint = '';
@@ -64,7 +65,11 @@ setup();
 makeKids();
 for (const e of rivals)
   e.root.visible = e.bank.visible = e.shadow.visible = false;
-const tilt = setupTilt({ pause: pause, resume: resume, viewChange: resize }),
+const deck = makeCabinet();
+const tilt = setupTilt({ pause, resume, viewChange: () => {
+  resetInput();
+  resize();
+} }),
   names = [
     'Mittens',
     'Packer',
@@ -115,7 +120,7 @@ let mode = 'menu',
   xrDir = V(),
   notice = '',
   until = 0;
-let lastThrow = -1, palm = 0;
+let lastThrow = -1, palm = 0, pitch = null;
 const side = () => $('left').checked ? -1 : 1;
 function setHand(left) {
   $('left').checked = left;
@@ -173,6 +178,46 @@ for (let j = 0; j < 7; j++)
     0.035,
   );
 bake(mitten);
+const arm=group(),shoulder=V(),elbow=V(),wrist=V(),up=V(0,1,0);
+const upper=cyl(arm,0xbe1435,0,0,0,.175,1,.175);
+const lower=cyl(arm,red,0,0,0,.15,1,.15);
+const joint=ball(arm,0xd7193e,0,0,0,.18,.18,.18);
+const fore=V(),pole=V(),across=V();
+arm.visible=false;
+function sleeve(mesh,a,b){
+  fore.subVectors(b,a);
+  mesh.position.copy(a).lerp(b,.5);
+  mesh.scale.y=fore.length()+.025;
+  mesh.quaternion.setFromUnitVectors(up,fore.normalize());
+}
+function drawArm(){
+  arm.visible=mode==='play' && hand.visible && (gift||gear<2);
+  if(!arm.visible)return;
+  wrist.set(0,-.008,.145).applyQuaternion(hand.quaternion).add(hand.position);
+  if(session){
+    // The grip stays tracked. Solve the elbow between wrist and shoulder.
+    across.set(1,0,0).applyQuaternion(xr.getCamera().quaternion);
+    across.y=0;across.normalize().multiplyScalar(side());
+    shoulder.copy(player).addScaledVector(across,.19);shoulder.y-=.21;
+    fore.subVectors(wrist,shoulder);
+    const span=fore.length();fore.normalize();
+    pole.copy(across).multiplyScalar(.74);pole.y=-1;
+    pole.addScaledVector(fore,-fore.dot(pole)).normalize();
+    elbow.copy(shoulder).lerp(wrist,.51).addScaledVector(pole,Math.sqrt(Math.max(0,.31**2-(span*.5)**2)));
+  }
+  joint.position.copy(elbow);
+  sleeve(upper,shoulder,elbow);sleeve(lower,elbow,wrist);
+}
+function posePitch(age,wind){
+  const w=Math.min(.70,Math.tan(cam.fov*Math.PI/360));
+  const u=Math.min(.67,Math.tan(cam.fov*Math.PI/360)*cam.aspect*.68);
+  const a=screenThrow(side(),wind,age);
+  shoulder.copy(player).add(V(u*.46*side(),-.19,-.115));
+  elbow.copy(player).add(V(u*a.ex,w*a.ey,a.ez));
+  hand.position.copy(player).add(V(u*a.x,w*a.y,a.z));
+  hand.rotation.set(a.pitch,a.yaw,-side()*.17,'YXZ');
+}
+
 for (let i = 0; i < 5; i++) {
   let r = [0.882, 0.845, 0.81, 0.76, 0.716][i];
   cyl(
@@ -431,6 +476,7 @@ function set(e, state, len) {
 function begin() {
   for (let c of craters) c.visible = false;
   round++;
+  pitch=null;
   gear = round - 1;
   gift = false;
   wait = 0;
@@ -800,6 +846,7 @@ function finish(win) {
   layout();
 }
 function resetInput() {
+  pitch=null;lastThrow=-1;
   shieldVel.set(0, 0, 0);
   firing = guard = false;
   hold = shieldId = null;
@@ -882,6 +929,7 @@ function resize() {
     canvas.style.width = flat.style.width = innerWidth + 'px';
     canvas.style.height = flat.style.height = innerHeight + 'px';
   }
+  deck.mount(tilt.view==='cabinet', lite ? flat : canvas);
   cam.aspect = innerWidth / innerHeight;
   cam.fov = portrait
     ? 92
@@ -896,12 +944,14 @@ function resize() {
   );
 }
 function choose(i) {
+  if(pitch)return;
   gift = false;
   gear = (i + round) % round;
   fx('pack');
   show(names[gear], 1);
 }
 function toggleGift() {
+  if(pitch)return;
   gift = !gift;
   fx('pack');
   show(gift ? 'Aim for gold stars' : names[gear], 1.2);
@@ -979,6 +1029,7 @@ function aim(e) {
   aimY = e.clientY;
 }
 function grab() {
+  if(pitch)return;
   if (mode !== 'play') return;
   firing = true;
   charge = 0;
@@ -986,28 +1037,47 @@ function grab() {
 }
 function release(speed = 0, vel) {
   if (firing) {
-    launch(speed, vel);
+    if (!session && (gear<2||gift) && cool<=0 && !pitch) {
+      const wind=Math.min(1,charge*5);
+      pitch={when:clock+.14,wind,x:aimX,y:aimY,speed:speed+charge*9};
+    } else if(!pitch) launch(speed, vel);
     firing = false;
     charge = 0;
   }
 }
+function capturePointer(e) {
+  // Forwarded cabinet rays are synthetic and have no native capture slot.
+  if(e.isTrusted)try { e.currentTarget?.setPointerCapture?.(e.pointerId); } catch {}
+}
 function shieldPress(e) {
   e.preventDefault();
-  e.target.setPointerCapture(e.pointerId);
+  capturePointer(e);
   shieldId = e.pointerId;
   block(true);
 }
 $('block').onpointerdown = shieldPress;
-canvas.onpointerdown = (e) => {
+deck.surface.onpointerdown = canvas.onpointerdown = (e) => {
+  if (session) return;
+  if (tilt.view==='cabinet') {
+    const id=deck.hit(e.clientX,e.clientY);
+    if (mode!=='play') {
+      if(id==='swap')setHand(side()>0);
+      else start();
+      return;
+    }
+    if(id==='shield')return shieldPress(e);
+    if(id==='gear')return choose(gear+1);
+    if(id==='gift')return toggleGift();
+  }
   if (mode !== 'play') return;
   if (e.button === 2) return shieldPress(e);
   if (hold) return;
-  canvas.setPointerCapture(e.pointerId);
+  capturePointer(e);
   aim(e);
   hold = { id: e.pointerId, y: aimY, t: performance.now() };
   grab();
 };
-canvas.onpointermove = (e) => {
+deck.surface.onpointermove = canvas.onpointermove = (e) => {
   if (e.pointerId !== shieldId && (!hold || e.pointerId === hold.id)) aim(e);
 };
 window.onpointerup = (e) => {
@@ -1027,7 +1097,11 @@ window.onpointercancel = () => resetInput();
 window.oncontextmenu = (e) => e.preventDefault();
 window.onkeydown = (e) => {
   if (e.repeat || session || $('panel').open) return;
+  if (e.code==='Space' || e.code==='Enter' || e.code.startsWith('Arrow')) e.preventDefault();
+  if(mode!=='play' && (e.code==='Space'||e.code==='Enter'))return start();
   buttons[e.code] = true;
+  if(mode==='play' && e.code==='KeyX')block(true);
+  if(mode==='play' && e.code==='KeyE')choose(gear+1);
   if (['KeyP', 'Escape'].includes(e.code)) {
     if (mode === 'pause') resume();
     else pause();
@@ -1036,14 +1110,19 @@ window.onkeydown = (e) => {
   if (mode !== 'play') return;
   if (e.code === 'Space') {
     e.preventDefault();
-    grab();
-    launch();
-    firing = false;
+    if(!hold)grab();
   }
   if (e.code === 'KeyG') toggleGift();
   if (+e.key > 0 && +e.key <= round) choose(+e.key - 1);
 };
-window.onkeyup = (e) => (buttons[e.code] = false);
+window.onkeyup = (e) => {
+  if(!session && buttons[e.code]){
+    if(e.code==='Space'&&!hold)release();
+    if(e.code==='KeyX')block(false);
+  }
+  buttons[e.code]=false;
+};
+window.addEventListener('blur',()=>{if(!session)resetInput()});
 window.onwheel = (e) => {
   if (mode === 'play') choose(gear + Math.sign(e.deltaY));
 };
@@ -1179,6 +1258,7 @@ function hudXR() {
   ctx.fillText(b, 512, 148);
   map.needsUpdate = true;
 }
+let triedXR=false;
 async function offer() {
   try {
     $('vr').hidden = !(
@@ -1189,22 +1269,33 @@ async function offer() {
         : window === top) &&
       (await navigator.xr.isSessionSupported('immersive-vr'))
     );
+    const direct=window.tilt?.capabilities?.immersive===true && !$('vr').hidden;
+    document.body.classList.toggle('vr-launch',direct);
+    if(direct && !triedXR && !session && mode==='menu') {
+      triedXR=true;
+      $('vr').textContent='Play in VR';
+      $('go').textContent='Play on screen';
+      // A new origin may require its own click even after a gallery selection.
+      if(navigator.userActivation?.isActive) void enterXR();
+    }
   } catch {}
 }
 window.tilt?.on?.('capabilities', offer);
 window.tilt?.on?.('init', offer);
-offer();
-$('vr').onclick = async () => {
+$('vr').onclick = enterXR;
+async function enterXR() {
+  if(session || $('vr').disabled || lite || (window.tilt && !window.tilt.capabilities?.immersive))return;
   let s;
   $('vr').disabled = true;
   try {
-    audio();
     s = await navigator.xr.requestSession('immersive-vr', {
       requiredFeatures: ['local-floor'],
     });
+    audio();
     s.addEventListener(
       'end',
       () => {
+        if(session!==s)return;
         session = null;
         trackingHint = '';
         resetInput();
@@ -1372,13 +1463,21 @@ function screen(h) {
     u = Math.min(0.67, w * cam.aspect * 0.68);
   palm = 0;
   if (gear < 2 || gift) {
-    const a = screenThrow(side(), firing ? charge : 0, clock-lastThrow);
-    hand.position.copy(player).add(V(u*a.x, w*a.y, a.z));
-    hand.rotation.set(a.pitch,side()*0.29,-side()*0.21);
+    if(pitch && clock>=pitch.when){
+      const shot=pitch;pitch=null;
+      posePitch(0,shot.wind);
+      const x=aimX,y=aimY;aimX=shot.x;aimY=shot.y;
+      launch(shot.speed);
+      aimX=x;aimY=y;
+    }
+    posePitch(pitch?clock-pitch.when:clock-lastThrow,pitch?pitch.wind:firing?charge*5:0);
   } else hand.position.copy(player).add(V(side()*u*0.74,-w*0.49,-0.81));
   shield.position
     .copy(player)
     .add(guard ? V(0, -0.226, -0.8) : V(-side() * u * 1.32, -w * 1.22, -1));
+  const axis=(positive,negative)=>Number(!!buttons[positive])-Number(!!buttons[negative]);
+  aimX=T.MathUtils.clamp(aimX+axis('ArrowRight','ArrowLeft')*h*innerHeight*.86,0,innerWidth);
+  aimY=T.MathUtils.clamp(aimY+axis('ArrowDown','ArrowUp')*h*innerHeight*.86,0,innerHeight);
   let ret = $('ret');
   ret.style.left = aimX + 'px';
   ret.style.top = aimY + 'px';
@@ -1414,6 +1513,7 @@ function frame(t, frameXR) {
   last = t;
   exitSign.visible = hud.visible = !!session;
   if (session && frameXR) {
+    pitch=null;
     tracked(frameXR, t, h);
     hudXR();
   } else if (!session) screen(h);
@@ -1455,6 +1555,12 @@ function frame(t, frameXR) {
   a.needsUpdate = true;
   flakes.position.x = Math.sin(t * 0.00045);
   for (let k of houses) k.mark.rotation.y = Math.sin(t * 0.002) * 0.68;
+  drawArm();
+  if(mode!=='play' && !session && tilt.view==='cabinet'){
+    deck.paint(null,{mode,left:side()<0,tag:$('tag').textContent});
+    $('boot').hidden=true;
+    return;
+  }
   if (mode === 'menu' && checked && !session) return;
   if (!lite) {
     try {
@@ -1495,8 +1601,13 @@ function frame(t, frameXR) {
       craters,
       side: side(),
       loaded: snowball.visible || present.visible,
+      sleeve:arm.visible?[shoulder,elbow,wrist]:null,
       twin,
     });
+  if(!session && tilt.view==='cabinet')deck.paint(lite?flat:canvas,{
+    mode,score,hp,round,aimX,aimY,charge,guard,gift,left:side()<0,weapon:names[gear],
+    notice:clock<until?notice:'',tag:$('tag').textContent,
+  });
   $('boot').hidden = true;
 }
 function switchLite() {
@@ -1516,6 +1627,7 @@ canvas.addEventListener('webglcontextlost', (e) => {
 });
 layout();
 if (lite) switchLite();
+offer();
 function animate(t, f) {
   try {
     frame(t, f);
