@@ -1,11 +1,11 @@
 {
   "schemaVersion": 3,
   "engine": "tilt-v3",
-  "version": "2.4.1",
+  "version": "4.0.5",
   "name": "Mary’s Snowballs • Evergreen Lane",
   "genre": "Snowball fight",
   "difficulty": "Medium",
-  "description": "Play as Mary in nine snowball battles on Evergreen Lane. Trigger rooftop avalanches, deliver gifts and unlock snow guns.",
+  "description": "Play as Mary in nine snowball battles across four winter arenas. Earn Frost Stars, unlock gear and face the Frost Giant.",
   "primary": "#e9244b",
   "secondary": "#50e4fa",
   "discoverable": true,
@@ -29,21 +29,21 @@
   "network": [],
   "preview": {
     "file": "preview.zip",
-    "bytes": 448548,
-    "sha256": "4496960997c875eba182d2afc9a2b63a6c9b6a9da50906147f34a95f49d88740"
+    "bytes": 1204765,
+    "sha256": "015e5b4c45ee4fb84e5af84128bd842e6f58d65409df13557494752d29fbccf8"
   },
   "game": {
     "file": "game.zip",
-    "bytes": 2748197,
-    "sha256": "188147bcfc292cdf836b05035741fd33e1b67359d9a4f9cd3d6f9863a421c9a6",
+    "bytes": 3743912,
+    "sha256": "70a853ba31a96476278bea58638e5856619c48878bbfc21c2eb930819ee7e9e2",
     "entry": "index.html"
   },
   "protection": {
     "mode": "aes-gcm-v1",
     "repoId": "1507379054",
-    "nonce": "1303e317e9658031be4bf11a680550d0f5b7107571ff39ec23e2f7f53077ef58"
+    "nonce": "dfc5235275f169068c0db24eab5ae490618aa0f0ddaec0060e30543fd482f8c2"
   },
-  "instructions": "Tap to start or press Space. Aim with the pointer or arrows. Hold and release A / Space to pitch. B / X shields, E cycles gear, G selects gifts. Hit striped eaves twice. Switch hands in Settings. In VR swing either way, release trigger, raise shield to block. Pause with shield grip and press B or Y to swap. Look at Arcade for 1.5 seconds to exit.",
+  "instructions": "Shoot START. Aim with pointer or arrows. Hold and release Space to throw. X shields, S ducks, E cycles gear and G selects gifts. Hit striped eaves twice. Spend stars on the truck or hit NEXT to bank them. In VR swing and release the trigger, raise the other arm to shield. Hold the Arcade gaze target to exit.",
   "attract": {
     "file": "attract.mp4",
     "bytes": 481845,
