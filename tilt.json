@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
   "engine": "tilt-v3",
-  "version": "4.0.6",
+  "version": "5.0.0",
   "name": "Mary’s Snowballs • Evergreen Lane",
   "genre": "Snowball fight",
   "difficulty": "Medium",
@@ -34,14 +34,14 @@
   },
   "game": {
     "file": "game.zip",
-    "bytes": 3744183,
-    "sha256": "6f03edd1e9ba5ae3880892af0fefab284245e3ea5f11dd36f3edece5bb502a8c",
+    "bytes": 3664257,
+    "sha256": "1ea5f235a8fb25a183796531b3f57a13609496ea98cda38e260e7cd497b84857",
     "entry": "index.html"
   },
   "protection": {
     "mode": "aes-gcm-v1",
     "repoId": "1507379054",
-    "nonce": "39304960d284ca46af66404142c8dfbe60b67505913ef8f1f242c254e4938de7"
+    "nonce": "db63dd3d3d4d95b3fa45de79ccc3a1f8405bf1bc74a32bbb7eabaca0acc73910"
   },
   "instructions": "Shoot START. Aim with pointer or arrows. Hold and release Space to throw. X shields, S ducks, E cycles gear and G selects gifts. Hit striped eaves twice. Spend stars on the truck or hit NEXT to bank them. In VR swing and release the trigger, raise the other arm to shield. Hold the Arcade gaze target to exit.",
   "attract": {
