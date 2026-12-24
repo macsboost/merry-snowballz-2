@@ -1,23 +1,21 @@
 {
   "schemaVersion": 3,
   "engine": "tilt-v3",
-  "version": "2.4.0",
+  "version": "2.4.1",
   "name": "Mary’s Snowballs • Evergreen Lane",
   "genre": "Snowball fight",
   "difficulty": "Medium",
   "description": "Play as Mary in nine snowball battles on Evergreen Lane. Trigger rooftop avalanches, deliver gifts and unlock snow guns.",
-  "instructions": "Tap to start or press Space. Aim with the pointer or arrows. Hold and release A / Space to pitch. B / X shields, E cycles gear, G selects gifts. Hit striped eaves twice. Switch hands in Settings. In VR swing either way, release trigger, raise shield to block. Pause with shield grip and press B or Y to swap. Look at Arcade for 1.5 seconds to exit.",
-  "primary": "#E9244B",
-  "secondary": "#50E4FA",
+  "primary": "#e9244b",
+  "secondary": "#50e4fa",
   "discoverable": true,
-  "rating": "everyone",
   "cabinet": {
     "form": "upright",
-    "style": "retro",
     "screen": {
       "width": 1280,
       "height": 720
-    }
+    },
+    "style": "retro"
   },
   "controls": {
     "layout": "pointer",
@@ -36,14 +34,20 @@
   },
   "game": {
     "file": "game.zip",
-    "bytes": 2745440,
-    "sha256": "c6f156331b2051db29cba8bfad733938638a8ea11c5df2cc9b98e35f176796c0",
+    "bytes": 2748197,
+    "sha256": "188147bcfc292cdf836b05035741fd33e1b67359d9a4f9cd3d6f9863a421c9a6",
     "entry": "index.html"
   },
-  "hands": false,
+  "protection": {
+    "mode": "aes-gcm-v1",
+    "repoId": "1507379054",
+    "nonce": "1303e317e9658031be4bf11a680550d0f5b7107571ff39ec23e2f7f53077ef58"
+  },
+  "instructions": "Tap to start or press Space. Aim with the pointer or arrows. Hold and release A / Space to pitch. B / X shields, E cycles gear, G selects gifts. Hit striped eaves twice. Switch hands in Settings. In VR swing either way, release trigger, raise shield to block. Pause with shield grip and press B or Y to swap. Look at Arcade for 1.5 seconds to exit.",
   "attract": {
     "file": "attract.mp4",
     "bytes": 481845,
     "sha256": "94f6622f449303e206724d49a7e3fe08488f4d1d58a00cdc3e80c3af1a9e8651"
-  }
+  },
+  "rating": "everyone"
 }
